@@ -25,9 +25,12 @@ in
       defaultText = "config.jovian.hardware.valve.enable";
       type = lib.types.bool;
       description = ''
-        Whether to enable custom sound post-processing for Valve hardware.
+        Whether to enable Valve's forks of Pipewire and Wireplumber, and custom 
+        sound post-processing pipelines for Valve hardware.
 
-        This is generally a no-op on non-Valve devices, but costs additional rebuilds.
+        This is currently not required on non-Valve devices, costs additional rebuilds,
+        but contains improvements for HDMI surround audio handling, controller audio jacks
+        and some other miscellaneous issues.
       '';
     };
   };
