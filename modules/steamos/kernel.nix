@@ -11,8 +11,8 @@
     description = ''
       Enable SteamOS kernel branch.
 
-      These are only validated on a small subset of hardware, which is mostly handhelds,
-      so enabling this on desktop systems is not recommended.
+      These are only validated on a small subset of hardware,
+      see [Valve's compatibility list](https://help.steampowered.com/en/faqs/view/65B4-2AA3-5F37-4227).
     '';
   };
 
