@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   modulesPath,
   ...
@@ -15,16 +16,19 @@
   ];
 
   config = {
-    isoImage.isoBaseName = "Jovian-NixOS-FOR-TESTING-ONLY";
+    image.baseName = lib.mkForce "Jovian-NixOS-FOR-TESTING-ONLY";
+    image.fileName = "${config.image.baseName}-${config.system.nixos.label}-${pkgs.stdenv.hostPlatform.system}.iso";
+
     isoImage.makeEfiBootable = true;
     isoImage.makeUsbBootable = true;
     isoImage.squashfsCompression = "zstd -Xcompression-level 15";
-    isoImage.isoName = "${config.isoImage.isoBaseName}-${config.system.nixos.label}-${pkgs.stdenv.hostPlatform.system}.iso";
 
     hardware.enableRedistributableFirmware = true;
     nixpkgs.config.allowUnfree = true;
 
     # NOTE: this is an insecure system, but it's also FOR TESTING ONLY.
     services.openssh.enable = true;
+
+    system.stateVersion = lib.trivial.release;
   };
 }

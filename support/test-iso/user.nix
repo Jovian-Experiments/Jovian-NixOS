@@ -5,12 +5,7 @@
     "${config.jovian.steam.user}" = {
       isNormalUser = true;
       uid = 1000;
-      extraGroups = [
-        "audio"
-        "networkmanager"
-        "video"
-        "wheel"
-      ];
+      extraGroups = [ "wheel" ];
       initialHashedPassword = "TEST_PASSWORD_DO_NOT_USE";
     };
     root = {
