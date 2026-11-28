@@ -45,7 +45,12 @@ in
         package = pkgs.jovianPackages.steam;
       };
 
-      boot.kernelModules = [ "ntsync" ];
+      boot.kernelModules = [ 
+        "ntsync"
+        # see https://github.com/Jovian-Experiments/steamos-customizations-jupiter/blob/jupiter-20241107.1/misc/modules-load.d/hid-preload.conf
+        "hid_nintendo"
+        "hid_playstation"
+      ];
 
       # Enable MTU probing, as vendor does
       # See: https://github.com/ValveSoftware/SteamOS/issues/1006
