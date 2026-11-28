@@ -45,7 +45,7 @@ in
         package = pkgs.jovianPackages.steam;
       };
 
-      boot.kernelModules = [ 
+      boot.kernelModules = [
         "ntsync"
         # see https://github.com/Jovian-Experiments/steamos-customizations-jupiter/blob/jupiter-20241107.1/misc/modules-load.d/hid-preload.conf
         "hid_nintendo"
