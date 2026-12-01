@@ -79,6 +79,7 @@ in
       systemd.user.services.filter-chain = {
         enable = true;
         wantedBy = [ "default.target" ];
+        unitConfig.ConditionPathExistsGlob = "/run/pipewire/filter-chain.conf.d/*.conf";
       };
     };
 }
