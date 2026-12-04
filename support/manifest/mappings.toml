@@ -233,6 +233,9 @@ libdrm.check = "2.4.120-1"
 # DisplayLink stuff
 libevdi.ignore = true
 
+# backport from 6.8.4
+libplasma.check = "6.8.2-2"
+
 # some internal tooling, not shipped
 libversion.ignore = true
 
