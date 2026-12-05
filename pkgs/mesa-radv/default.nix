@@ -5,7 +5,7 @@
 }:
 let
   version = "26.2.0";
-  jupiterVersion = "steamos-26.05.22";
+  jupiterVersion = "steamos-26.05.23";
 in
 stdenv.mkDerivation {
   pname = "mesa";
@@ -15,7 +15,7 @@ stdenv.mkDerivation {
     owner = "Jovian-Experiments";
     repo = "mesa";
     rev = jupiterVersion;
-    hash = "sha256-YKeQT15DcVG3KbpQHF4Nboxxrvhi/0yfygMaqzI9NEM=";
+    hash = "sha256-a5+/vkVwIc93zrsgsMZe3NaEu6LaFb4G2pyjtqjvcLM=";
   };
 
   inherit (mesa) buildInputs nativeBuildInputs propagatedBuildInputs;
