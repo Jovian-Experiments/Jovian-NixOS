@@ -255,7 +255,7 @@ libplasma.check = "6.8.2-2"
 # some internal tooling, not shipped
 libversion.ignore = true
 
-linux-firmware-holo = { map = "linux-firmware-holo", pkgrel = 2 }
+linux-firmware-holo.map = true
 
 # legacy version
 linux-firmware-neptune.ignore = true

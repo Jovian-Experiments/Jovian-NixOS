@@ -2,13 +2,13 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "linux-firmware-holo";
-  version = "20261005.1";
+  version = "20261208.1";
 
   src = fetchFromGitHub {
     owner = "Jovian-Experiments";
     repo = "linux-firmware-holo";
     rev = "${finalAttrs.version}";
-    hash = "sha256-cs0QBV/wlypof5dCDpsd88PTs6ov5O4Ek9E/xQ7I+JI=";
+    hash = "sha256-hPbIFysQ6OBuwd/N8VpVCZVigQ9FrfVnr0nda/WBb1g=";
   };
 
   makeFlags = [
