@@ -6,13 +6,13 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "vpower";
-  version = "1.6.4";
+  version = "1.6.5";
 
   src = fetchFromGitHub {
     owner = "Jovian-Experiments";
     repo = "vpower";
     tag = finalAttrs.version;
-    hash = "sha256-FhS839t1coyoIeRvceIIR6oJUhT+hvQHno1fq5FlheA=";
+    hash = "sha256-yeWwTWXE6l1UEXEEQ6DKxCxJDLm2QyLmX3blfJVz4i0=";
   };
 
   postPatch = ''
@@ -20,7 +20,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --replace-fail /usr/lib/vpower $out/bin/vpower
   '';
 
-  cargoHash = "sha256-P7ZNPzE1wfh6LlxKDd54eOcexgE/N6W07npFTyYFpVA=";
+  cargoHash = "sha256-yeuU4xYvVQkW/Oolivcdm6ZHVQ5WiUnRKXSeTeKrdKg=";
 
   buildInputs = [
     lm_sensors
