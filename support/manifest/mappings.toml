@@ -120,6 +120,12 @@ gpu-trace.ignore = true
 # we don't use it
 grub.ignore = true
 
+# FIXME: figure out what the hell is up with this
+# It tries to start inputplumber, except inputplumber is already
+# dbus activated by steamos-manager, which starts unconditionally,
+# so the whole setup doesn't really make any sense???
+holo-config-inputplumber-udev-misc-devices.check = "1.0-1"
+
 # applied as NixOS config
 holo-config-kernel.check = "1.0-1"
 
