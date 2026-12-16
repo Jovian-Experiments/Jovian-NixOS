@@ -4,13 +4,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "holo-session-selection";
-  version = "1.1-1";
+  version = "1.2-1";
 
   src = fetchFromGitHub {
     owner = "Jovian-Experiments";
     repo = "PKGBUILDs-mirror";
     rev = "holo-main/holo-session-selection-${finalAttrs.version}";
-    hash = "sha256-Uzg2XdcK6ZbPibuEeoSrB8P5T3FkaBnuJv1omTM674o=";
+    hash = "sha256-r54bzMno/0OR2dkF+W18zjtdlNS1tTXGEM0PUxkXuPo=";
   };
 
   # SDDM config set via NixOS module instead
