@@ -338,7 +338,7 @@ plasma-desktop.check = "6.8.2-4"
 plasma-workspace.check = "6.8.2-1.2"
 
 # FIXME: lots of patches, need to investigate
-plymouth.check = "22.02.122-7.8"
+plymouth.check = "22.02.122-7.9"
 
 # packaging changes only, will probably not be relevant ever
 podman.ignore = true
@@ -372,6 +372,9 @@ scx-scheds.map = true
 
 # uninteresting backport
 sddm.check = "0.21.0-7.3"
+
+# rebuild
+shadow.check = "4.20.5.arch1-1.1"
 
 steam-jupiter-stable = { map = "steam-unwrapped", pkgrel = 13 }
 
