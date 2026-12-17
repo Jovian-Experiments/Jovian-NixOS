@@ -1,5 +1,5 @@
 import ./generic.nix {
-  version = "3.3.1";
-  srcHash = "sha256-Dm/O4ChRH3qKisJXdhiByTMOf4AfvBoEL8xroJ737tU=";
-  depsHash = "sha256-8vD7fInV+x3REDdlMXhZle8fRtqptOdEc0rPRKH2zLg=";
+  version = "4.0.0";
+  srcHash = "sha256-zsEwAj44ZZSJRuge2xCBYXE5By24YdNJBl2KBSU4UTA=";
+  depsHash = "sha256-MhO7iyLW//51vaGjMIJdqWJRn8FRp3g8ofFQYAsradk=";
 }
