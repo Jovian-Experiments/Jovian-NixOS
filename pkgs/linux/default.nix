@@ -8,9 +8,9 @@
 let
   inherit (lib) versions;
 
-  kernelVersion = "7.3.5";
+  kernelVersion = "7.3.8";
   vendorVersion = "valve1";
-  hash = "sha256-Hj4dPi5t9lBu+jSPUiLI9qnQyDh4BI1x42Px1RgzoeY=";
+  hash = "sha256-wgQmIy7J/Y2ySFJabYvWoKUkNbq6SAcKGWNVh16W0Ws=";
 in
 buildLinux (
   args
@@ -26,78 +26,15 @@ buildLinux (
       # -----------------------------
       #
 
-      ##
-      ## Neptune stuff
-      ##
-
-      #
-      # Disable Radeon, SI and CIK support since not required for Vangogh GPU
-      #
-      DRM_AMDGPU_CIK = lib.mkForce no;
-      DRM_AMDGPU_SI = lib.mkForce no;
-      DRM_RADEON = no;
-
-      # Doesn't build on latest tag, not used in neptune hardware (?)
-      SND_SOC_CS35L36 = no;
-      # Update this to =y to workaround initialization issues and deadlocks when loaded as module
-      # The cs35l41 / acp5x drivers in EV2 fail IRQ initialization with this set to =y, changed back
-      SPI_AMD = module;
-      # Jovian: not a real option?
-      # CONFIG_I2C_AMD=m;
-
-      # Works around issues with the touchscreen driver
-      PINCTRL_AMD = yes;
-
-      SND_SOC_AMD_ACP5x = module;
-      SND_SOC_AMD_VANGOGH_MACH = module;
-      SND_SOC_WM_ADSP = module;
-      SND_SOC_CS35L41 = module;
-      SND_SOC_CS35L41_SPI = module;
-      SND_SOC_NAU8821 = module;
-      SND_SOC_MAX98388 = module;
-
-      SND_SOC_AMD_ACP3x = no;
-      # Jovian: unused?
-      # SND_SOC_AMD_RV_RT5682_MACH = no;
-      SND_SOC_AMD_RENOIR = no;
-      # Jovian: unused?
-      # SND_SOC_AMD_RENOIR_MACH = no;
-
-      SND_AMD_ACP_CONFIG = module;
-      SND_SOC_AMD_ACP_COMMON = module;
-      # Jovian: unused?
-      # SND_SOC_AMD_ACP_PDM = no;
-      # SND_SOC_AMD_ACP_I2S = no;
-      # SND_SOC_AMD_ACP_PCM = no;
-      SND_SOC_AMD_ACP_PCI = no;
-      SND_AMD_ASOC_RENOIR = no;
-      SND_AMD_ASOC_REMBRANDT = no;
-      SND_SOC_AMD_MACH_COMMON = module;
-      SND_SOC_AMD_LEGACY_MACH = no;
-
-      SND_SOC_AMD_SOF_MACH = module;
-      # Jovian: removed in 7.2
-      # SND_SOC_AMD_RPL_ACP6x = no;
-
-      SND_SOC_SOF = module;
-      SND_SOC_SOF_PROBE_WORK_QUEUE = yes;
-      SND_SOC_SOF_IPC3 = yes;
       # Jovian: renamed from _INTEL_
       # https://github.com/Jovian-Experiments/linux/commit/e31b20c2f0c2e561e7b1bf671fe38bd5d83a496f
       SND_SOC_SOF_IPC4 = yes;
 
-      SND_SOC_SOF_AMD_TOPLEVEL = module;
-      SND_SOC_SOF_AMD_COMMON = module;
-      SND_SOC_SOF_AMD_RENOIR = no;
-      SND_SOC_SOF_AMD_REMBRANDT = no;
-      SND_SOC_SOF_AMD_VANGOGH = module;
+      SND_SOC_SOF_AMD_ACP7X = module;
+      SND_SOC_AMD_ACP7X = module;
 
-      # Steam Deck HID driver
-      HID_STEAM = module;
-      STEAM_FF = yes;
-
-      # Enable Ambient Light Sensor
-      LTRF216A = module;
+      AMD_HALO_LED = module;
+      VIDEO_AMD_ISP4_CAPTURE = module;
 
       # Enable Steam Deck MFD driver, replaces Jupiter ACPI platform driver (CONFIG_JUPITER)
       MFD_STEAMDECK = module;
@@ -108,8 +45,6 @@ buildLinux (
       # Enable support for AMDGPU color calibration features
       DRM_AMD_COLOR_STEAMDECK = yes;
 
-      LENOVO_WMI_GAMEZONE = module;
-      LENOVO_WMI_TUNING = module;
       # Jovian: renamed
       # LENOVO_LEGOS_HID = module;
       HID_LENOVO_GO = module;
@@ -119,8 +54,6 @@ buildLinux (
       ZOTAC_ZONE_PLATFORM = module;
 
       HID_ASUS_ALLY = module;
-      ASUS_ARMOURY = module;
-      ASUS_WMI_DEPRECATED_ATTRS = yes;
 
       #enable OneXPlayer HID driver
       HID_OXP = module;
@@ -133,14 +66,6 @@ buildLinux (
       # kernel as a guest, so this also clears out a whole bunch of
       # virtualization-specific drivers.
       HYPERVISOR_GUEST = lib.mkForce no;
-
-      # Disable some options enabled in ArchLinux 6.1.12-arch1 config
-      # Jovian: we do have Rust, and we can't lie about it
-      # HAVE_RUST = no;
-
-      # This has been disabled upstream since 6.11.8-arch1
-      # See: https://gitlab.archlinux.org/archlinux/packaging/packages/linux/-/commit/1a06ca984333093fb12cbbff275da31fa2bc5f6c
-      ZSWAP_DEFAULT_ON = yes;
 
       # Build as module to experiment with toggling
       # Jovian: NixOS pulls it in as y always
@@ -157,9 +82,6 @@ buildLinux (
       SYSFB_SIMPLEFB = lib.mkForce no;
       DRM_EFIDRM = no;
       DRM_VESADRM = no;
-
-      # Enable Extensible Scheduling Class
-      SCHED_CLASS_EXT = yes;
 
       # Disable call depth tracking speculative execution vulnerability mitigation
       # Jovian: renamed
@@ -178,26 +100,21 @@ buildLinux (
       LEDS_VALVE = module;
 
       # Enable realtek dongle for Steam Frame
-      RTW89_8852CU = module;
       RTW89_8922AU = module;
-      RTW89_8852AU = module;
-      RTW89_8852BU = module;
-      RTW89_8851BU = module;
-      RTW89_USB = module;
 
-      # Jovian: fix fallout from the vendor-set options
-      DRM_AMD_DC_SI = lib.mkForce (option no);
+      # # Jovian: fix fallout from the vendor-set options
       DRM_HYPERV = lib.mkForce (option no);
       DRM_PANIC_SCREEN = lib.mkForce (option no);
       DRM_PANIC_SCREEN_QR_CODE = lib.mkForce (option no);
-      FB_HYPERV = lib.mkForce (option no);
       HYPERV = lib.mkForce (option no);
       INTEL_TDX_GUEST = lib.mkForce (option no);
       KVM_GUEST = lib.mkForce (option no);
       MOUSE_PS2_VMMOUSE = lib.mkForce (option no);
-      NOVA_CORE = lib.mkForce (option no);
       PARAVIRT_TIME_ACCOUNTING = lib.mkForce (option no);
       TDX_GUEST_DRIVER = lib.mkForce (option no);
+
+      # Jovian: this probably shouldn't have been removed?
+      STEAM_FF = yes;
     };
 
     src = fetchFromGitHub {
