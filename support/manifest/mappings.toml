@@ -305,6 +305,9 @@ linux-neptune-73-devel.ignore = true
 # we don't identify as SteamOS
 lsb-release.ignore = true
 
+# backport from Arch
+makedumpfile.check = "1.8.0-1.1"
+
 mangohud.check = "0.8.4.r235.g8d76620f-1"
 
 mesa = { map = "mesa-radeonsi", pkgrel = 5, fixup = "mesa" }
@@ -386,7 +389,7 @@ steam_notif_daemon = { map = true, pkgrel = 5, fixup = "v" }
 steamdeck-dsp = { map = true, pkgrel = 1 }
 
 # we don't ship those but they may be useful to reference
-steamdeck-kde-presets.check = "3.9.6-1"
+steamdeck-kde-presets.check = "3.9.7-1"
 
 # very old, unused, but might be interesting? 
 steamfs-git.ignore = true
