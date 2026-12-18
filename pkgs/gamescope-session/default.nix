@@ -113,13 +113,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "gamescope-session";
-  version = "3.17.1-1";
+  version = "3.17.2-1";
 
   src = fetchFromGitHub {
     owner = "Jovian-Experiments";
     repo = "PKGBUILDs-mirror";
     rev = "jupiter-main/gamescope-${finalAttrs.version}";
-    hash = "sha256-9FelsNU9A3Vsrx9DnM9+z13bkX7HQezkFL8wLwLvNSM=";
+    hash = "sha256-fUYowr8X9TK+5y3dsrneQvF4UpnEJ/oIftwmGb7eAY0=";
   };
 
   patches = [
