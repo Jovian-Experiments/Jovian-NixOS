@@ -47,7 +47,7 @@ in
     cecd = self.callPackage ./pkgs/cecd { };
     inputattach-cec-units = self.callPackage ./pkgs/inputattach-cec-units {
       # FIXME: remove after large channels update
-      linuxconsoletools = final.linuxconsoletools or final.linuxConsoleTools; 
+      linuxconsoletools = final.linuxconsoletools or final.linuxConsoleTools;
     };
 
     # Deck/Machine custom DSP config
