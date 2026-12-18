@@ -9,8 +9,8 @@ let
   inherit (lib) versions;
 
   kernelVersion = "7.3.9";
-  vendorVersion = "valve1";
-  hash = "sha256-8j/eFjeUQvxUFXdHxuixrret1KW72LUNPcpjAd77VkI=";
+  vendorVersion = "valve2";
+  hash = "sha256-SsFprFjt/LdCN+8znyOo6/FlZ3yjqYMIH68DNorTpkQ=";
 in
 buildLinux (
   args
