@@ -1,7 +1,7 @@
 {
   stdenv,
   fetchFromGitLab,
-  linuxConsoleTools,
+  linuxconsoletools,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "inputattach-cec-units";
@@ -17,7 +17,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   postPatch = ''
     substituteInPlace *.service \
-      --replace-fail /usr/bin/inputattach ${linuxConsoleTools}/bin/inputattach
+      --replace-fail /usr/bin/inputattach ${linuxconsoletools}/bin/inputattach
   '';
 
   dontBuild = true;
